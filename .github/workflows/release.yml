@@ -1,0 +1,27 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app
+        run: ./scripts/build_app.sh
+      - name: Package
+        run: |
+          cd build
+          ditto -c -k --keepParent 17Volume.app 17Volume.zip
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/17Volume.zip
+          generate_release_notes: true
+          tag_name: ${{ github.ref_name }}
