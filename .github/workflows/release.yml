@@ -19,9 +19,13 @@ jobs:
         run: |
           cd build
           ditto -c -k --keepParent 17Volume.app 17Volume.zip
+          mkdir dmg && cp -R 17Volume.app dmg/ && ln -s /Applications dmg/Applications
+          hdiutil create -volname 17Volume -srcfolder dmg -ov -format UDZO 17Volume.dmg
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          files: build/17Volume.zip
+          files: |
+            build/17Volume.dmg
+            build/17Volume.zip
           generate_release_notes: true
           tag_name: ${{ github.ref_name }}
