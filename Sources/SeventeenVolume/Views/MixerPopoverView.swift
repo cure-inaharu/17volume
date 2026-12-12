@@ -50,13 +50,8 @@ struct MixerPopoverView: View {
         }
         .frame(width: 384)
         .fixedSize(horizontal: false, vertical: true)
-        .background(Color(nsColor: .windowBackgroundColor))
         .onAppear {
-            mixer.setPopoverOpen(true)
             launchAtLogin = SMAppService.mainApp.status == .enabled
-        }
-        .onDisappear {
-            mixer.setPopoverOpen(false)
         }
     }
 
